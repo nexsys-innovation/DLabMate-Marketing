@@ -78,6 +78,10 @@ export interface PublicPlan {
   monthlyPriceNpr: number;
   monthlyIncludedCredits: number;
   isUnlimited?: boolean;
+  includesAi?: boolean;
+  storageLimitGb?: number | null;
+  yearlyPricePaisa?: number;
+  yearlyPriceNpr?: number;
   billingIntervalMonths: number;
   displayOrder: number;
 }
@@ -101,74 +105,9 @@ export interface PublicCatalog {
   plans: PublicPlan[];
 }
 
-const DEFAULT_FALLBACK_CATALOG: PublicCatalog = {
-  onboarding: { includedCredits: 10 },
-  trial: { durationMonths: 3, monthlyIncludedCredits: 300 },
-  creditPack: {
-    version: 1,
-    name: 'Shared Top-Up Pack',
-    creditsPerPack: 100,
-    pricePaisa: 100000,
-    priceNpr: 1000,
-    currency: 'NPR',
-  },
-  creditPacks: [
-    {
-      version: 1,
-      name: 'Shared Top-Up Pack',
-      creditsPerPack: 100,
-      pricePaisa: 100000,
-      priceNpr: 1000,
-      currency: 'NPR',
-    },
-  ],
-  plans: [
-    {
-      planId: 'starter',
-      versionId: 'starter_v1',
-      code: 'starter',
-      version: 1,
-      name: 'Starter',
-      description: 'Ideal for small dental labs getting started',
-      monthlyPricePaisa: 99900,
-      monthlyPriceNpr: 999,
-      monthlyIncludedCredits: 150,
-      isUnlimited: false,
-      billingIntervalMonths: 1,
-      displayOrder: 1,
-    },
-    {
-      planId: 'growth',
-      versionId: 'growth_v1',
-      code: 'growth',
-      version: 1,
-      name: 'Growth',
-      description: 'Designed for growing labs with consistent volume',
-      monthlyPricePaisa: 189900,
-      monthlyPriceNpr: 1899,
-      monthlyIncludedCredits: 300,
-      isUnlimited: false,
-      billingIntervalMonths: 1,
-      displayOrder: 2,
-    },
-    {
-      planId: 'pro',
-      versionId: 'pro_v1',
-      code: 'pro',
-      version: 1,
-      name: 'Pro',
-      description: 'High volume laboratory capacity',
-      monthlyPricePaisa: 359900,
-      monthlyPriceNpr: 3599,
-      monthlyIncludedCredits: 600,
-      isUnlimited: true,
-      billingIntervalMonths: 1,
-      displayOrder: 3,
-    },
-  ],
-};
-
-export async function fetchPublicCatalog(): Promise<PublicCatalog> {
+// Returns null when the live catalog cannot be loaded. The pricing page then says so instead of
+// showing built-in prices that may not match what DLabMate charges (issue Q-5).
+export async function fetchPublicCatalog(): Promise<PublicCatalog | null> {
   const endpoints = [
     `${API_BASE}/api/billing/catalog`,
     `${API_BASE}/api/billing/public/catalog`,
@@ -188,7 +127,7 @@ export async function fetchPublicCatalog(): Promise<PublicCatalog> {
     }
   }
 
-  return DEFAULT_FALLBACK_CATALOG;
+  return null;
 }
 
 export interface PublicPage {

@@ -2,6 +2,7 @@ import React from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
+import rehypeSanitize from 'rehype-sanitize';
 
 interface MarkdownRendererProps {
   content: string;
@@ -17,7 +18,8 @@ export default function MarkdownRenderer({ content, className = '' }: MarkdownRe
     <div className={`markdown-content ${className}`}>
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
-        rehypePlugins={[rehypeRaw]}
+        // Raw HTML from the CMS is allowed, but scripts, event handlers and javascript: links are stripped.
+        rehypePlugins={[rehypeRaw, rehypeSanitize]}
         components={{
           h1: ({ children, ...props }) => (
             <h1 className="text-3xl sm:text-4xl font-extrabold text-text-primary mt-8 mb-4 leading-tight border-b border-border pb-3" {...props}>
