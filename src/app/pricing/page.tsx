@@ -8,13 +8,12 @@ import { fetchPublicCatalog } from '@/lib/marketing-api';
 
 export const metadata: Metadata = {
   title: 'Pricing & Plans',
-  description: 'Flexible monthly subscription plans and top-up credit packs for dental labs in Nepal.',
+  description: 'Monthly and yearly subscription plans for dental labs in Nepal.',
 };
 
 export default async function PricingPage() {
   const catalog = await fetchPublicCatalog();
   const plans = catalog?.plans || [];
-  const creditPack = catalog?.creditPack;
 
   return (
     <>
@@ -25,7 +24,7 @@ export default async function PricingPage() {
             <SectionHeading
               eyebrow="Pricing & Plans"
               title="Transparent Plans Built for Nepal's Dental Labs"
-              description="Choose a monthly subscription plan for steady case volume or buy top-up credits on a flexible pay-as-you-go basis."
+              description="Choose a monthly or yearly plan that fits your case volume. Every verified lab starts with a free trial."
             />
 
             {/* Trial Banner */}
@@ -139,41 +138,6 @@ export default async function PricingPage() {
               ))}
             </div>
 
-            {/* Top-Up Credit Pack Section */}
-            {(catalog?.creditPacks?.length || creditPack) && (
-              <div className="space-y-6 max-w-4xl mx-auto">
-                {(catalog?.creditPacks || (creditPack ? [creditPack] : [])).map((pack, i) => (
-                  <div key={pack._id || pack.code || `${pack.name || 'pack'}-${i}`} className="rounded-2xl border border-primary/20 bg-gradient-to-r from-mint/10 to-primary/5 p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
-                    <div>
-                      <span className="inline-block text-xs font-bold text-primary uppercase tracking-wider bg-white px-3 py-1 rounded-full mb-2 border border-primary/10">
-                        Pay-As-You-Go Option
-                      </span>
-                      <h3 className="text-2xl font-extrabold text-text-primary mb-2">
-                        {pack.name}
-                      </h3>
-                      <p className="text-sm text-text-muted max-w-xl">
-                        Need additional credits without a monthly plan? Buy top-up packs anytime. Credits never expire and carry over indefinitely.
-                      </p>
-                    </div>
-
-                    <div className="text-center md:text-right flex-shrink-0">
-                      <div className="text-3xl font-extrabold text-text-primary">
-                        NPR {pack.priceNpr.toLocaleString()}
-                      </div>
-                      <div className="text-xs font-bold text-primary mb-3">
-                        {pack.creditsPerPack} Top-Up Credits
-                      </div>
-                      <a
-                        href={`${siteConfig.appUrl}/register`}
-                        className="inline-block px-6 py-2.5 bg-primary text-white text-sm font-bold rounded-xl hover:bg-primary-deep transition-all shadow-md"
-                      >
-                        Buy Credits
-                      </a>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
           </div>
         </section>
       </main>

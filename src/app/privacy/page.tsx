@@ -37,7 +37,7 @@ DLabMate is a case-management platform for dental laboratories and dental clinic
 - Comments exchanged between a lab and a clinic on a case.
 
 **Billing information**
-- Plans and credit packs purchased, invoices, and payment references.
+- Plans purchased (and any credit packs bought earlier), invoices, and payment references.
 - Bank-transfer receipts you upload as proof of payment.
 - When you pay through Khalti, Khalti handles your payment details. We receive only the payment status, amount and transaction ID, never your wallet PIN or card details.
 

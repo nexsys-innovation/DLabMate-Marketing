@@ -42,7 +42,7 @@ DLabMate provides dental laboratory case tracking, technician workflow managemen
 ## 4. Subscriptions, Credits & Billing
 
 - **Free Trial**: Eligible labs receive 3 months of trial access (300 credits/month).
-- **Plan Subscriptions & Top-Up Packs**: Usage beyond trial credits requires purchasing an active monthly/yearly subscription plan or top-up credit packs.
+- **Plan Subscriptions**: Usage beyond trial credits requires an active monthly or yearly subscription plan. Credit packs bought before they were discontinued remain usable until used up.
 - **Proration & Upgrades**: Immediate plan upgrades receive credit proration discounts based on remaining unused credits. Downgrades take effect upon subscription expiration.
 
 ---
