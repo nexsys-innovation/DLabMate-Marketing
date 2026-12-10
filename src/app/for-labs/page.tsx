@@ -4,45 +4,68 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import SectionHeading from '@/components/SectionHeading';
+import { icons } from '@/components/icons';
+import { siteConfig } from '@/lib/site-config';
 import { fetchPublicPageBySlug } from '@/lib/marketing-api';
 
 export const metadata: Metadata = {
   title: 'For Dental Labs',
   description:
-    'See how DLabMate helps dental labs organize cases, track production stages, manage clinic partners, and meet deadlines.',
+    'See how DLabMate helps dental labs take case requests from clinics, keep 3D scans and comments with each case, track production stages and meet deadlines.',
 };
 
 const labBenefits = [
   {
-    icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>,
+    icon: icons.send,
+    title: 'Take Case Requests',
+    description: 'Clinics send new cases with teeth, shade, notes and scans. Accept them as cases with your own register number, or decline with a reason.',
+  },
+  {
+    icon: icons.clipboard,
     title: 'Organize Every Case',
-    description: 'Record doctor, patient, teeth, material, shade, dates, and notes — structured and searchable, not scattered across notebooks.',
+    description: 'Doctor, patient, teeth, work type, material, shade, dates and notes, structured and searchable. Per-tooth prescriptions and your own material lists.',
   },
   {
-    icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect width="6" height="6" x="3" y="3" rx="1"/><rect width="6" height="6" x="15" y="15" rx="1"/><path d="M9 6h6"/><path d="M6 9v6"/><path d="M18 9v6"/><path d="M9 18h6"/></svg>,
+    icon: icons.cube,
+    title: '3D Scans on the Case',
+    description: 'STL, PLY and OBJ files stay with the case they belong to. Open upper, lower and bite together in the browser.',
+  },
+  {
+    icon: icons.workflow,
     title: 'Track Production',
-    description: 'Follow each case through production stages from entry to delivery. See at a glance which cases are in which stage.',
+    description: 'Follow each case from Entered to Delivered and change stages from one Status page. The clinic is notified on every change.',
   },
   {
-    icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>,
+    icon: icons.clock,
     title: 'Meet Deadlines',
-    description: 'Your dashboard highlights due-today, upcoming, and overdue cases so nothing falls through the cracks.',
+    description: 'The dashboard shows due today, upcoming and overdue cases, and a daily email can list what is overdue.',
   },
   {
-    icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>,
-    title: 'Manage Clinic Partners',
-    description: 'Organize registered and temporary clinics. View each partner\'s cases and keep relationships clear.',
+    icon: icons.message,
+    title: 'Talk on the Case',
+    description: 'Shade questions and re-scan requests go into the case discussion, with photos and files attached, not lost in chats.',
   },
   {
-    icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>,
+    icon: icons.repeat,
+    title: 'Repeats Without Paperwork',
+    description: 'Create a repeat from the original case with a reason. Numbering (-R1, -R2) is automatic and the first 3 repeats are free.',
+  },
+  {
+    icon: icons.shield,
     title: 'Surgical Guide Cases',
-    description: 'Dedicated workflow for surgical guides covering CBCT receipt, impressions, planning, preparation, printing, and sleeves.',
+    description: 'A dedicated workflow for CBCT, impression, implant planning, surgical guide, printing and sleeves.',
   },
-  {
-    icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>,
-    title: 'Export Records',
-    description: 'Export monthly case records to CSV with Nepali date support. Keep offline copies for your files.',
-  },
+  siteConfig.teamAccountsLive
+    ? {
+        icon: icons.team,
+        title: 'Your Team, Your Roles',
+        description: 'Give managers, front desk staff and technicians their own logins. Technicians update stages; only you see billing.',
+      }
+    : {
+        icon: icons.qr,
+        title: 'Stickers, Print & Export',
+        description: 'Print a QR sticker for each case box, and print, save as PDF or export to CSV the cases you choose.',
+      },
 ];
 
 export default async function ForLabsPage() {
@@ -64,7 +87,7 @@ export default async function ForLabsPage() {
                 {sections.headline || 'Your Daily Lab Workflow, Organized'}
               </h1>
               <p className="text-lg text-text-muted leading-relaxed mb-8">
-                {sections.body || 'DLabMate gives your dental lab a single workspace to manage case details, follow production stages, track deadlines, and coordinate with partner clinics — replacing scattered records and repeated status calls.'}
+                {sections.body || 'DLabMate gives your dental lab a single workspace to take case requests from clinics, keep case details, scans and comments together, follow production stages and track deadlines — replacing scattered records and repeated status calls.'}
               </p>
               <div className="flex flex-wrap gap-4">
                 <Link
@@ -114,10 +137,10 @@ export default async function ForLabsPage() {
             />
             <div className="max-w-3xl mx-auto space-y-6">
               {[
-                { time: 'Morning', action: 'Check your dashboard for due-today cases and prioritize work', icon: '☀️' },
-                { time: 'New Cases', action: 'Enter incoming case details with teeth, materials, and deadlines', icon: '📋' },
+                { time: 'Morning', action: 'Check your dashboard for due-today cases and accept new case requests from clinics', icon: '☀️' },
+                { time: 'New Cases', action: 'Enter walk-in cases on the tooth chart, attach scans and print a QR sticker for the box', icon: '📋' },
                 { time: 'Production', action: 'Update case stages as work progresses through your pipeline', icon: '⚙️' },
-                { time: 'Clinic Updates', action: 'Clinics check their portal — no need to field status calls', icon: '🏥' },
+                { time: 'Clinic Updates', action: 'Clinics see each stage in their portal and ask questions on the case itself', icon: '🏥' },
                 { time: 'End of Day', action: 'Review overdue items and plan tomorrow\'s priorities', icon: '📊' },
               ].map((step, i) => (
                 <div key={i} className="flex items-start gap-5 bg-white rounded-xl border border-border p-5 hover:shadow-card transition-shadow">

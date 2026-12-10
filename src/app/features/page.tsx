@@ -1,131 +1,284 @@
 import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import SectionHeading from '@/components/SectionHeading';
 import FeatureCard from '@/components/FeatureCard';
+import ScanViewerDemo from '@/components/ScanViewerDemo';
+import { icons } from '@/components/icons';
 import Link from 'next/link';
 import { fetchPublicPageBySlug } from '@/lib/marketing-api';
+import { siteConfig } from '@/lib/site-config';
 
 export const metadata: Metadata = {
   title: 'Features',
   description:
-    'Explore DLabMate features: case intake, production workflow tracking, surgical guide management, dashboards, clinic visibility, Nepali dates, CSV exports, and notifications.',
+    'Explore DLabMate features: case requests from clinics, 3D scan files with an in-browser viewer, case comments, QR stickers, repeat cases, production tracking, surgical guides, Milo AI, Nepali dates and exports.',
 };
 
-const allFeatures = [
+interface Feature {
+  title: string;
+  description: string;
+  accent: string;
+  icon: ReactNode;
+}
+
+interface Category {
+  id: string;
+  category: string;
+  intro?: string;
+  isNew?: boolean;
+  items: Feature[];
+  extra?: ReactNode;
+}
+
+const teamFeatures: Feature[] = [
   {
-    category: 'AI Guidance & Co-Pilot (New)',
+    title: 'Staff Logins and Roles',
+    description: 'Give each person their own login: Owner, Manager, Front Desk or Technician. Technicians update stages; only the owner sees billing and the team.',
+    accent: '#0E7C86',
+    icon: icons.team,
+  },
+  {
+    title: 'One Login, Several Labs',
+    description: 'People who work in more than one lab choose a lab after logging in and use Switch Lab. Each lab sees only its own cases.',
+    accent: '#7FC8B8',
+    icon: icons.switch,
+  },
+  {
+    title: 'Who Did What',
+    description: 'Each case records who created it and who last changed it, visible to your lab only.',
+    accent: '#F0B860',
+    icon: icons.eye,
+  },
+];
+
+const allFeatures: Category[] = [
+  {
+    id: 'clinic-lab',
+    category: 'Clinics and Labs, Connected',
+    isNew: true,
+    intro: 'Clinics send cases straight to their lab, and both sides talk on the case itself instead of over the phone.',
     items: [
       {
-        title: 'One-Click AI Case Guidance',
-        description: 'Instant technical summary: breakdowns of FDI tooth numbers, materials, shades, and proactive alerts for tight deadlines or remake reasons.',
-        accent: '#1E40AF',
-        icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>,
-      },
-      {
-        title: 'Conversational Lab Assistant',
-        description: 'Ask questions in natural English: "What cases are delayed today?" or "Summarize Dr. Sharma\'s pending crowns" and get live data answers.',
+        title: 'Case Requests from Clinics',
+        description: 'Verified clinics send a case with patient, teeth, work type, material, shade, notes and scans. The lab accepts it as a new case or declines with a reason.',
         accent: '#0E7C86',
-        icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>,
+        icon: icons.send,
       },
       {
-        title: 'Automated Doctor Communications',
-        description: 'Draft polite, professional messages for margin clarifications, impression re-scans, and delivery notifications in seconds.',
-        accent: '#F0B860',
-        icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M22 13V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h9"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/><path d="M19 16v6"/><path d="M16 19h6"/></svg>,
+        title: 'Case Discussion & Updates',
+        description: 'Comment on any case and attach up to 5 files per comment: photos, PDF, Word, STL, PLY, ZIP or text. The other side is notified.',
+        accent: '#E8846B',
+        icon: icons.message,
+      },
+      {
+        title: 'Clinic Portal',
+        description: 'Partner clinics log in to see their cases, production stage and delivery status, and to print or export their own case list. Free for clinics.',
+        accent: '#7FC8B8',
+        icon: icons.eye,
+      },
+      {
+        title: 'Temporary Clinics',
+        description: 'Enter cases for clinics not on DLabMate yet. When the clinic registers, link it and its earlier cases appear in its portal.',
+        accent: '#0A5F67',
+        icon: icons.link,
       },
     ],
   },
   {
+    id: '3d-scans',
+    category: '3D Scan Files',
+    isNew: true,
+    intro: 'Keep the scans with the case. Open them in 3D in the browser, with no extra software.',
+    items: [
+      {
+        title: 'STL, PLY and OBJ on Every Case',
+        description: 'Attach up to 10 scans per case, 200 MB each, and mark them upper, lower or bite. Clinics can attach scans when they send a case.',
+        accent: '#0E7C86',
+        icon: icons.cube,
+      },
+      {
+        title: 'In-Browser 3D Viewer',
+        description: 'Rotate, zoom and view upper, lower and bite together. Show or hide each file, switch to wireframe, or download the original.',
+        accent: '#1E40AF',
+        icon: icons.eye,
+      },
+      {
+        title: 'Storage Included in Your Plan',
+        description: 'Each plan includes file storage. The Subscription page shows how much is used, including what clinics sent.',
+        accent: '#F0B860',
+        icon: icons.dashboard,
+      },
+    ],
+    extra: (
+      <div className="mt-10 max-w-4xl mx-auto">
+        <ScanViewerDemo />
+      </div>
+    ),
+  },
+  {
+    id: 'cases',
     category: 'Case Management',
     items: [
       {
-        title: 'Case Intake',
-        description: 'Record doctor, patient, teeth selection, material, shade, dates, and notes in a structured form. Keep every detail organized from the start.',
+        title: 'Case Intake with Tooth Chart',
+        description: 'Record clinic, doctor, patient, impression type, teeth, work type, material, shade and dates. Use one prescription for all teeth or a per-tooth breakdown.',
         accent: '#0E7C86',
-        icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>,
+        icon: icons.clipboard,
       },
       {
-        title: 'Case Editing',
-        description: 'Update case details, modify materials, adjust due dates, or add notes as the case progresses through your lab.',
+        title: 'Your Own Materials and Work Types',
+        description: 'Keep your lab\'s own lists. Add a new material or work type while entering a case, and rename or archive old ones in Settings.',
         accent: '#0A5F67',
-        icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>,
+        icon: icons.sliders,
       },
       {
-        title: 'Case Types',
-        description: 'Manage regular prosthetic cases and surgical guide cases with dedicated workflows tailored to each type.',
+        title: 'Repeat & Remake Cases',
+        description: 'Create a repeat from the original case with a reason (shade, fit, broken crown and more). It gets the original number with -R1, -R2. The first 3 repeats of a case are free.',
+        accent: '#E8846B',
+        icon: icons.repeat,
+      },
+      {
+        title: 'Surgical Guide Cases',
+        description: 'A dedicated form and workflow for CBCT, impression, implant planning, surgical guide, printing and sleeves, with implant sites on the tooth chart.',
         accent: '#7FC8B8',
-        icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></svg>,
+        icon: icons.shield,
+      },
+      {
+        title: 'QR Code Stickers',
+        description: 'Print a sticker for each case with its number, clinic, patient, work, shade and due date. Scan it to open the case after logging in.',
+        accent: '#1E40AF',
+        icon: icons.qr,
+      },
+      {
+        title: 'Edit and Undo Safely',
+        description: 'Edit any case detail as work progresses. Delete a case within 10 minutes of creating it and its case credit comes back.',
+        accent: '#F0B860',
+        icon: icons.clock,
       },
     ],
   },
   {
+    id: 'production',
     category: 'Production Tracking',
     items: [
       {
         title: 'Workflow Stages',
-        description: 'Follow cases through Entered, Poured, Scanned, Designed, Milled, Printed, Finishing, Packed, and Delivered stages.',
+        description: 'Follow cases through Entered, Poured, Scanned, Designed, Milled, Printed, Finishing, Packed and Delivered.',
+        accent: '#0A5F67',
+        icon: icons.workflow,
+      },
+      {
+        title: 'Quick Status Page',
+        description: 'Change a case\'s stage or delivery status from one list with search and quick filters. It saves at once and the clinic is notified.',
         accent: '#0E7C86',
-        icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect width="6" height="6" x="3" y="3" rx="1"/><rect width="6" height="6" x="15" y="15" rx="1"/><path d="M9 6h6"/><path d="M6 9v6"/><path d="M18 9v6"/><path d="M9 18h6"/></svg>,
+        icon: icons.sliders,
       },
       {
         title: 'Delivery Tracking',
-        description: 'Track production and delivery status separately. Know which cases are ready and which have been handed over.',
-        accent: '#F0B860',
-        icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>,
-      },
-      {
-        title: 'Surgical Guide Workflow',
-        description: 'A dedicated pipeline for CBCT receipt, impressions, surgical planning, guide preparation, printing, and sleeve stages.',
-        accent: '#E8846B',
-        icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>,
+        description: 'Production and delivery are tracked separately, so you know which cases are ready and which have been handed over.',
+        accent: '#7FC8B8',
+        icon: icons.truck,
       },
     ],
   },
   {
-    category: 'Dashboards & Visibility',
+    id: 'dashboards',
+    category: 'Dashboards, Printing & Exports',
     items: [
       {
         title: 'Lab Dashboard',
-        description: 'See due-today, upcoming, overdue, and completed case summaries. Get an at-a-glance view of your workload.',
-        accent: '#0E7C86',
-        icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>,
-      },
-      {
-        title: 'Clinic Portal',
-        description: 'Partner clinics log in to see their own case progress and delivery status — no more phone calls for updates.',
-        accent: '#7FC8B8',
-        icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 1 0 7.75"/></svg>,
-      },
-      {
-        title: 'Notifications',
-        description: 'In-app and browser push notifications keep you informed about relevant case updates as they happen.',
+        description: 'Due today, upcoming, overdue and delivered today at a glance, plus your plan and remaining case credits.',
         accent: '#F0B860',
-        icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>,
+        icon: icons.dashboard,
+      },
+      {
+        title: 'Print, PDF and CSV',
+        description: 'Choose your columns, tick cases across pages and filters, then print, save as PDF or export to CSV, either the current page or only the cases you selected.',
+        accent: '#0E7C86',
+        icon: icons.printer,
+      },
+      {
+        title: 'Nepali Dates',
+        description: 'Bikram Sambat dates for arrival and delivery, and register numbers built from the BS date.',
+        accent: '#E8846B',
+        icon: icons.calendar,
       },
     ],
   },
   {
-    category: 'Data & Organization',
+    id: 'notifications',
+    category: 'Notifications & Reminders',
     items: [
       {
-        title: 'Clinic Management',
-        description: 'Organize registered and temporary clinic partners. View each clinic\'s cases and manage their relationship with your lab.',
-        accent: '#0A5F67',
-        icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>,
-      },
-      {
-        title: 'Nepali Date Support',
-        description: 'Use Bikram Sambat dates for case scheduling and due dates, matching your local workflow preferences.',
-        accent: '#E8846B',
-        icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>,
-      },
-      {
-        title: 'CSV Exports',
-        description: 'Export your monthly case records to CSV files. Keep offline copies and integrate with your existing record-keeping.',
+        title: 'In-App and Push Notifications',
+        description: 'Case updates, new requests, comments and payment updates in the app and as browser push notifications.',
         accent: '#0E7C86',
-        icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>,
+        icon: icons.bell,
+      },
+      {
+        title: 'Overdue Case Emails',
+        description: 'Switch on a daily email listing overdue cases. Free for clinics; labs need an active paid plan.',
+        accent: '#E8846B',
+        icon: icons.clock,
+      },
+      {
+        title: 'Plan and Credit Reminders',
+        description: 'Labs are reminded 7 days and 1 day before a plan or free trial ends, and when 80% and 100% of the month\'s cases are used.',
+        accent: '#F0B860',
+        icon: icons.calendar,
+      },
+    ],
+  },
+  {
+    id: 'milo',
+    category: 'Milo AI Assistant',
+    items: [
+      {
+        title: 'One-Click Case Guidance',
+        description: 'An instant summary of a case: FDI tooth numbers, materials and shades, with flags for tight deadlines or remake reasons.',
+        accent: '#1E40AF',
+        icon: icons.sparkles,
+      },
+      {
+        title: 'Ask About Your Cases',
+        description: 'Ask in plain English, such as "Which cases are overdue?" or "Summarise Dr. Sharma\'s pending crowns", and get answers from your own data.',
+        accent: '#0E7C86',
+        icon: icons.message,
+      },
+      {
+        title: 'Drafts and How-To Help',
+        description: 'Draft polite messages to doctors (margin clarifications, re-scan requests) and get step-by-step help with any DLabMate screen.',
+        accent: '#7FC8B8',
+        icon: icons.clipboard,
+      },
+    ],
+  },
+  {
+    id: 'account',
+    category: siteConfig.teamAccountsLive ? 'Team, Security & Billing' : 'Security & Billing',
+    isNew: siteConfig.teamAccountsLive,
+    items: [
+      ...(siteConfig.teamAccountsLive ? teamFeatures : []),
+      {
+        title: 'Two-Factor Login',
+        description: 'Turn on a login code sent to your email for extra protection. Every lab and clinic is also reviewed by our team before full access.',
+        accent: '#0A5F67',
+        icon: icons.lock,
+      },
+      {
+        title: 'Pay by Khalti or Bank Transfer',
+        description: 'Monthly or yearly plans. Pay with Khalti, or by bank transfer with a receipt upload. Upgrades are credited for unused time.',
+        accent: '#0E7C86',
+        icon: icons.card,
+      },
+      {
+        title: 'Invoices',
+        description: 'View and print an invoice for every payment from the Subscription page.',
+        accent: '#E8846B',
+        icon: icons.printer,
       },
     ],
   },
@@ -140,26 +293,52 @@ export default async function FeaturesPage() {
       <Header />
       <main className="pt-28 pb-20">
         {/* Hero */}
-        <section className="pb-16 sm:pb-20">
+        <section className="pb-12 sm:pb-16">
           <div className="max-w-7xl mx-auto px-5 sm:px-8">
             <SectionHeading
               eyebrow={page?.title || 'Features'}
               title={sections.headline || 'Everything Your Dental Lab Needs'}
-              description={sections.body || 'DLabMate covers case intake, production tracking, surgical guide workflows, clinic coordination, and more — all in one platform.'}
+              description={
+                sections.body ||
+                'Case intake, clinic case requests, 3D scans, production tracking, surgical guides and clinic coordination, all in one place.'
+              }
             />
+            <nav aria-label="Feature categories" className="flex flex-wrap justify-center gap-2 -mt-4">
+              {allFeatures.map((c) => (
+                <a
+                  key={c.id}
+                  href={`#${c.id}`}
+                  className="px-3.5 py-1.5 text-xs font-bold rounded-full border border-border bg-white text-text-primary hover:border-primary/30 hover:text-primary transition-colors"
+                >
+                  {c.category}
+                  {c.isNew && <span className="ml-1.5 text-primary">New</span>}
+                </a>
+              ))}
+            </nav>
           </div>
         </section>
 
         {/* Feature categories */}
         {allFeatures.map((category) => (
-          <section key={category.category} className="py-12 sm:py-16 even:bg-white">
+          <section key={category.id} id={category.id} className="py-12 sm:py-16 even:bg-white scroll-mt-24">
             <div className="max-w-7xl mx-auto px-5 sm:px-8">
-              <h3 className="text-2xl font-extrabold text-text-primary mb-8">{category.category}</h3>
+              <div className="mb-8 max-w-3xl">
+                <h3 className="text-2xl font-extrabold text-text-primary flex items-center gap-3">
+                  {category.category}
+                  {category.isNew && (
+                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-primary bg-primary-soft px-2 py-0.5 rounded-full">
+                      New
+                    </span>
+                  )}
+                </h3>
+                {category.intro && <p className="mt-2 text-text-muted leading-relaxed">{category.intro}</p>}
+              </div>
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {category.items.map((feature) => (
                   <FeatureCard key={feature.title} {...feature} />
                 ))}
               </div>
+              {category.extra}
             </div>
           </section>
         ))}
@@ -178,7 +357,6 @@ export default async function FeaturesPage() {
               className="inline-flex items-center gap-2 px-7 py-3.5 bg-primary text-white font-bold rounded-xl shadow-[0_6px_20px_rgba(14,124,134,0.35)] hover:bg-primary-deep transition-all hover:-translate-y-0.5"
             >
               Request a Demo
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </Link>
           </div>
         </section>

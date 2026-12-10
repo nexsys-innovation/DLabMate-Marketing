@@ -29,9 +29,9 @@ const steps = [
     title: 'Submit Verification Documents',
     description: 'Upload your verification documents for administrative review. This step ensures the integrity of the platform for all users.',
     details: [
-      'Upload required business documents',
+      'PAN/VAT number, company registration certificate and PAN/VAT document',
       'Check your submission status anytime',
-      'Resubmit if additional information is needed',
+      'Labs can enter up to 10 cases while they wait',
     ],
     color: '#F0B860',
     bgColor: '#FDF3E2',
@@ -39,11 +39,11 @@ const steps = [
   {
     number: '03',
     title: 'Admin Review & Approval',
-    description: 'Our team reviews your submitted documents. Once approved, your account is activated and you gain full access to the platform.',
+    description: 'Our team reviews your submitted documents. Once approved, your account is fully activated, and labs start their free trial automatically.',
     details: [
       'Administrative verification review',
       'Account activation upon approval',
-      'Notification of review outcome',
+      'If something is missing, you see why and can resubmit',
     ],
     color: '#E8846B',
     bgColor: '#FCEBE6',
@@ -51,11 +51,11 @@ const steps = [
   {
     number: '04',
     title: 'Start Using Your Portal',
-    description: 'Access your dedicated lab or clinic portal. Labs can manage cases and track production. Clinics can view their case progress and delivery status.',
+    description: 'Access your dedicated lab or clinic portal. Clinics send cases to their lab; labs accept them, track production and keep scans and comments with each case.',
     details: [
-      'Labs: case management, production tracking, clinic coordination',
-      'Clinics: case visibility, status tracking, delivery updates',
-      'Both: notifications, settings, and support access',
+      'Labs: case requests, case management, 3D scans, production tracking, QR stickers',
+      'Clinics: send cases, track status and delivery, view scans, all for free',
+      'Both: case discussion, notifications, two-factor login, print and export',
     ],
     color: '#7FC8B8',
     bgColor: '#EAF7F3',
