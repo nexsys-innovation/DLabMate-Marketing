@@ -5,94 +5,83 @@ import WhatsAppButton from '@/components/WhatsAppButton';
 import FeatureCard from '@/components/FeatureCard';
 import SectionHeading from '@/components/SectionHeading';
 import HomeFAQ from '@/components/HomeFAQ';
+import ScanViewerDemo from '@/components/ScanViewerDemo';
+import { icons } from '@/components/icons';
 import { siteConfig } from '@/lib/site-config';
 import { fetchPublicSiteSettings, fetchPublicFaqs } from '@/lib/marketing-api';
 
-/* ── Inline SVG icons for feature cards ─────────────── */
-const icons = {
-  clipboard: (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/>
-    </svg>
-  ),
-  workflow: (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <rect width="6" height="6" x="3" y="3" rx="1"/><rect width="6" height="6" x="15" y="15" rx="1"/><path d="M9 6h6"/><path d="M6 9v6"/><path d="M18 9v6"/><path d="M9 18h6"/>
-    </svg>
-  ),
-  surgical: (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
-    </svg>
-  ),
-  dashboard: (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>
-    </svg>
-  ),
-  users: (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-    </svg>
-  ),
-  bell: (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
-    </svg>
-  ),
-  sparkles: (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
-    </svg>
-  ),
-};
-
 const features = [
   {
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
-      </svg>
-    ),
-    title: 'AI Guidance & Co-Pilot',
-    description: 'Instant technical prescription summaries, proactive deadline risk flags, and live natural-language case lookups.',
+    icon: icons.send,
+    title: 'Case Requests from Clinics',
+    description: 'Clinics send new cases with teeth, shade, notes and scans. You accept them as cases or decline with a reason.',
+    accent: '#0E7C86',
+  },
+  {
+    icon: icons.cube,
+    title: '3D Scan Files',
+    description: 'Attach STL, PLY and OBJ scans to a case and open upper, lower and bite together in the browser.',
     accent: '#1E40AF',
   },
   {
+    icon: icons.message,
+    title: 'Case Discussion',
+    description: 'Lab and clinic comment on the case itself, with photos, PDFs and scans attached.',
+    accent: '#E8846B',
+  },
+  {
     icon: icons.clipboard,
-    title: 'Case Intake & Details',
-    description: 'Record doctor, patient, teeth, material, shade, dates, and notes — everything organized in one place.',
-    accent: '#0E7C86',
+    title: 'Case Intake & Tooth Chart',
+    description: 'Doctor, patient, teeth, work type, material, shade and dates, with per-tooth prescriptions and your own material lists.',
+    accent: '#0A5F67',
   },
   {
     icon: icons.workflow,
     title: 'Production Workflow',
-    description: 'Follow each case from entry through pouring, scanning, designing, and all the way to delivery.',
-    accent: '#0A5F67',
+    description: 'Follow each case from entry through pouring, scanning, designing and milling, all the way to delivery.',
+    accent: '#0E7C86',
   },
   {
-    icon: icons.surgical,
+    icon: icons.shield,
     title: 'Surgical Guide Tracking',
-    description: 'A dedicated workflow for CBCT receipt, impressions, planning, guide preparation, printing, and sleeves.',
+    description: 'A dedicated workflow for CBCT, impressions, implant planning, guide preparation, printing and sleeves.',
     accent: '#7FC8B8',
+  },
+  {
+    icon: icons.repeat,
+    title: 'Repeat & Remake Cases',
+    description: 'Create a repeat from the original case with a reason. The first 3 repeats of every case are free.',
+    accent: '#E8846B',
+  },
+  {
+    icon: icons.qr,
+    title: 'QR Case Stickers',
+    description: 'Print a sticker for each case box. Scan it to open the case straight away.',
+    accent: '#1E40AF',
+  },
+  {
+    icon: icons.printer,
+    title: 'Print, PDF & CSV',
+    description: 'Pick your columns, select cases across pages, then print, save as PDF or export to CSV.',
+    accent: '#F0B860',
   },
   {
     icon: icons.dashboard,
     title: 'Dashboard Summaries',
-    description: 'See which cases are due today, upcoming this week, overdue, or completed at a glance.',
-    accent: '#F0B860',
-  },
-  {
-    icon: icons.users,
-    title: 'Clinic Visibility',
-    description: 'Give partner clinics a clear view of their own case progress and delivery status.',
-    accent: '#E8846B',
+    description: 'See which cases are due today, upcoming, overdue or delivered today at a glance.',
+    accent: '#0A5F67',
   },
   {
     icon: icons.bell,
-    title: 'Notifications',
-    description: 'Stay updated with in-app and browser push notifications on relevant case changes.',
+    title: 'Notifications & Reminders',
+    description: 'In-app and push notifications, daily overdue emails, and reminders before your plan or credits run out.',
     accent: '#0E7C86',
+  },
+  {
+    icon: icons.sparkles,
+    title: 'Milo AI Assistant',
+    description: 'Case summaries, deadline risk flags, plain-English case lookups and drafts of messages to doctors.',
+    accent: '#1E40AF',
   },
 ];
 
@@ -109,7 +98,7 @@ const workflowStages = [
 ];
 
 const stats = [
-  { value: 'Organized', label: 'Case Records' },
+  { value: '3D', label: 'Scan Viewer' },
   { value: 'Real-time', label: 'Status Tracking' },
   { value: '9 Stages', label: 'Workflow Pipeline' },
   { value: 'Seamless', label: 'Clinic Coordination' },
@@ -353,9 +342,9 @@ export default async function HomePage() {
                 <ul className="space-y-3">
                   {[
                     'All case details organized in one digital workspace',
-                    'Clinics check their own case progress anytime',
+                    'Clinics send cases and check progress in their own portal',
                     'Due dates and overdue cases are clearly visible',
-                    'Complete history of cases with export support',
+                    'Scans, comments and history kept with every case',
                   ].map((item, i) => (
                     <li key={i} className="flex items-start gap-2.5 text-sm text-text-muted">
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2b7365" strokeWidth="2.5" strokeLinecap="round" className="flex-shrink-0 mt-0.5"><polyline points="20 6 9 17 4 12"/></svg>
@@ -390,7 +379,7 @@ export default async function HomePage() {
                   </div>
                   <h3 className="text-xl font-bold text-text-primary mb-3">For Dental Labs</h3>
                   <p className="text-sm text-text-muted leading-relaxed mb-5">
-                    Manage your daily workflow, organize clinic partners, track deadlines, and keep every case detail in one place.
+                    Take case requests from clinics, track every stage and deadline, and keep scans, comments and case details in one place.
                   </p>
                   <span className="inline-flex items-center gap-2 text-sm font-bold text-primary group-hover:gap-3 transition-all">
                     Learn more
@@ -411,7 +400,7 @@ export default async function HomePage() {
                   </div>
                   <h3 className="text-xl font-bold text-text-primary mb-3">For Dental Clinics</h3>
                   <p className="text-sm text-text-muted leading-relaxed mb-5">
-                    View your case progress, check production and delivery status, and stay connected with your lab partner.
+                    Send cases to your lab with scans and notes, follow production and delivery, and talk to the lab on each case. Free for clinics.
                   </p>
                   <span className="inline-flex items-center gap-2 text-sm font-bold text-[#2b7365] group-hover:gap-3 transition-all">
                     Learn more
@@ -450,8 +439,41 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* ━━━ WORKFLOW STAGES ━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
+        {/* ━━━ 3D SCANS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
         <section className="py-20 sm:py-28 bg-white">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8">
+            <div className="grid lg:grid-cols-[2fr_3fr] gap-10 lg:gap-14 items-center">
+              <div>
+                <span className="inline-block text-xs font-extrabold uppercase tracking-[0.18em] text-primary mb-3 px-3 py-1 bg-primary-soft rounded-full">
+                  New · 3D Scans
+                </span>
+                <h2 className="text-3xl sm:text-4xl font-extrabold text-text-primary leading-tight mb-5">
+                  Open Every Scan in 3D, Right in the Browser
+                </h2>
+                <p className="text-text-muted leading-relaxed mb-6">
+                  Keep the STL, PLY and OBJ files with the case they belong to. Labs and clinics can open them in 3D, with no extra software. Try it: drag the model.
+                </p>
+                <ul className="space-y-3 text-sm text-text-primary/80">
+                  {[
+                    'Up to 10 scans per case, 200 MB each',
+                    'Mark each file upper, lower or bite and view them together',
+                    'Clinics attach scans when they send a case',
+                    'Download the original file any time',
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-2.5">
+                      <svg className="mt-0.5 shrink-0 text-primary" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <ScanViewerDemo />
+            </div>
+          </div>
+        </section>
+
+        {/* ━━━ WORKFLOW STAGES ━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
+        <section className="py-20 sm:py-28">
           <div className="max-w-7xl mx-auto px-5 sm:px-8">
             <SectionHeading
               eyebrow="Workflow"
@@ -519,7 +541,7 @@ export default async function HomePage() {
                     Built with Nepal&apos;s Dental Industry in Mind
                   </h2>
                   <p className="text-text-muted leading-relaxed mb-8">
-                    DLabMate supports Nepali date (Bikram Sambat) inputs for case dates, monthly CSV exports for your records, and direct support through a local phone number and WhatsApp.
+                    DLabMate uses Nepali (Bikram Sambat) dates for cases and register numbers, takes payments by Khalti or bank transfer, and gives direct support through a local phone number and WhatsApp.
                   </p>
                   <div className="flex flex-wrap gap-4">
                     <a
@@ -544,9 +566,9 @@ export default async function HomePage() {
                 <div className="grid grid-cols-2 gap-4">
                   {[
                     { icon: '🗓️', title: 'Nepali Dates', desc: 'Bikram Sambat date support for case scheduling' },
-                    { icon: '📊', title: 'CSV Exports', desc: 'Export monthly case records for your files' },
+                    { icon: '💳', title: 'Khalti & Bank Transfer', desc: 'Pay for plans the way Nepali businesses do' },
                     { icon: '📱', title: 'Local Support', desc: 'Reach us via phone or WhatsApp anytime' },
-                    { icon: '🔔', title: 'Notifications', desc: 'Browser push alerts for case updates' },
+                    { icon: '🖨️', title: 'Print, PDF & CSV', desc: 'Case lists and QR stickers ready to print' },
                   ].map((item) => (
                     <div key={item.title} className="bg-white rounded-2xl border border-border p-5 hover:shadow-card transition-shadow">
                       <span className="text-2xl mb-3 block">{item.icon}</span>
@@ -630,7 +652,7 @@ export default async function HomePage() {
                   Flexible Plans for Every Lab Size
                 </h2>
                 <p className="text-white/60 max-w-lg mx-auto mb-8 leading-relaxed">
-                  Contact us for current pricing and onboarding options. We offer plans tailored to your lab&apos;s case volume, with free access for partner clinics.
+                  Monthly and yearly plans by case volume, with file storage for 3D scans included. Every verified lab starts with a free trial, and clinics always use DLabMate for free.
                 </p>
                 <div className="flex flex-wrap justify-center gap-4">
                   <Link
@@ -680,7 +702,7 @@ export default async function HomePage() {
                 See How DLabMate Fits Your Lab&apos;s Workflow
               </h2>
               <p className="text-text-muted text-lg leading-relaxed mb-8">
-                Request a personalized demo and learn how DLabMate can help organize your cases, streamline production tracking, and keep your clinic partners informed.
+                Request a personalized demo and see how DLabMate organizes your cases, takes requests from clinics, and keeps scans and conversations with each case.
               </p>
               <div className="flex flex-wrap justify-center gap-4">
                 <Link

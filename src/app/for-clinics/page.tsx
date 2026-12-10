@@ -4,45 +4,46 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import SectionHeading from '@/components/SectionHeading';
+import { icons } from '@/components/icons';
 import { siteConfig } from '@/lib/site-config';
 import { fetchPublicPageBySlug } from '@/lib/marketing-api';
 
 export const metadata: Metadata = {
   title: 'For Dental Clinics',
   description:
-    'Partner clinics get free access to view their case progress, production status, and delivery tracking through DLabMate.',
+    'Clinics send cases to their dental lab, follow production and delivery, discuss each case and view 3D scans, free of charge.',
 };
 
 const clinicBenefits = [
   {
-    icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>,
-    title: 'View Your Cases',
-    description: 'Access a dedicated portal to see all cases submitted by your clinic, with current status and details.',
+    icon: icons.send,
+    title: 'Send Cases to Your Lab',
+    description: 'Choose your lab, enter the patient, teeth, work type, material and shade, add notes and 3D scans, and send. The lab accepts or tells you why not.',
   },
   {
-    icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>,
+    icon: icons.eye,
     title: 'Track Production Status',
-    description: 'Know exactly which stage your case is in — from entry through production to delivery — without calling the lab.',
+    description: 'See which stage each case is in, from entry through production to delivery, without calling the lab.',
   },
   {
-    icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>,
-    title: 'Delivery Updates',
-    description: 'Check whether your cases have been packed and delivered, with clear delivery status indicators.',
+    icon: icons.message,
+    title: 'Discuss Each Case',
+    description: 'Ask about a shade or send a re-scan on the case itself, with photos, PDFs and scans attached. The lab is notified.',
   },
   {
-    icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>,
+    icon: icons.cube,
+    title: 'Scans in 3D',
+    description: 'Attach STL, PLY and OBJ files, and open the scans on your cases in 3D in the browser.',
+  },
+  {
+    icon: icons.bell,
     title: 'Notifications',
-    description: 'Receive updates when case statuses change, keeping you informed without manual follow-ups.',
+    description: 'Get notified when a stage changes, a request is answered or the lab comments. Turn on a daily email of overdue cases.',
   },
   {
-    icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>,
-    title: 'Verified Access',
-    description: 'Your account is verified through an admin review process, ensuring secure access to your case data.',
-  },
-  {
-    icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>,
-    title: 'Free Access',
-    description: 'Partner clinics view their own cases at no cost. Pricing is handled by the lab, not the clinic.',
+    icon: icons.gift,
+    title: 'Free for Clinics',
+    description: 'Viewing cases, sending case requests and printing or exporting your case list cost nothing. The lab pays for its plan.',
   },
 ];
 
@@ -65,7 +66,7 @@ export default async function ForClinicsPage() {
                 {sections.headline || 'Stay Connected With Your Lab Partner'}
               </h1>
               <p className="text-lg text-text-muted leading-relaxed mb-8">
-                {sections.body || 'DLabMate gives partner clinics a clear view of their case progress. Check production stages, delivery status, and stay informed — all through your own portal.'}
+                {sections.body || 'DLabMate gives clinics their own free portal: send cases to your lab with scans and notes, follow production and delivery, and discuss each case with the lab.'}
               </p>
               <div className="flex flex-wrap gap-4">
                 <a
@@ -116,7 +117,7 @@ export default async function ForClinicsPage() {
               {[
                 { step: '1', title: 'Register', desc: 'Create your clinic account and provide basic details.', color: '#0E7C86' },
                 { step: '2', title: 'Get Verified', desc: 'Submit documents and wait for admin approval.', color: '#F0B860' },
-                { step: '3', title: 'View Cases', desc: 'Log in to see your cases and production updates.', color: '#7FC8B8' },
+                { step: '3', title: 'Send & Track', desc: 'Send cases to your lab and follow each one to delivery.', color: '#7FC8B8' },
               ].map((s, i) => (
                 <div key={i} className="text-center">
                   <div className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4 text-xl font-extrabold text-white" style={{ backgroundColor: s.color }}>
@@ -137,7 +138,7 @@ export default async function ForClinicsPage() {
               Connect With Your Lab on DLabMate
             </h2>
             <p className="text-text-muted mb-8 max-w-lg mx-auto">
-              Register your clinic and ask your lab partner to add you on DLabMate.
+              Register your clinic, get verified, then find your lab by its email or phone number and send your first case.
             </p>
             <a
               href={`${siteConfig.appUrl}/register`}

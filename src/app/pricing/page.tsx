@@ -109,6 +109,12 @@ export default async function PricingPage() {
                           Milo AI assistant included
                         </li>
                       ) : null}
+                      {siteConfig.teamAccountsLive && plan.allowedAdditionalStaff ? (
+                        <li className="flex items-center gap-2.5 text-sm text-text-primary/80">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E7C86" strokeWidth="2.5" strokeLinecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                          {plan.allowedAdditionalStaff} staff {plan.allowedAdditionalStaff === 1 ? 'login' : 'logins'} besides the owner
+                        </li>
+                      ) : null}
                       <li className="flex items-center gap-2.5 text-sm text-text-primary/80">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E7C86" strokeWidth="2.5" strokeLinecap="round"><polyline points="20 6 9 17 4 12"/></svg>
                         Full 9-Stage Workflow Pipeline
@@ -116,6 +122,14 @@ export default async function PricingPage() {
                       <li className="flex items-center gap-2.5 text-sm text-text-primary/80">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E7C86" strokeWidth="2.5" strokeLinecap="round"><polyline points="20 6 9 17 4 12"/></svg>
                         Surgical Guide Tracking Suite
+                      </li>
+                      <li className="flex items-center gap-2.5 text-sm text-text-primary/80">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E7C86" strokeWidth="2.5" strokeLinecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        Clinic Case Requests &amp; 3D Scan Viewer
+                      </li>
+                      <li className="flex items-center gap-2.5 text-sm text-text-primary/80">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E7C86" strokeWidth="2.5" strokeLinecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        First 3 Repeats per Case Free
                       </li>
                       <li className="flex items-center gap-2.5 text-sm text-text-primary/80">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E7C86" strokeWidth="2.5" strokeLinecap="round"><polyline points="20 6 9 17 4 12"/></svg>
@@ -138,6 +152,18 @@ export default async function PricingPage() {
               ))}
             </div>
 
+            <div className="mt-12 max-w-3xl mx-auto grid sm:grid-cols-3 gap-4 text-center">
+              {[
+                { title: 'Khalti or Bank Transfer', desc: 'Pay online with Khalti, or transfer and upload your receipt.' },
+                { title: 'Upgrade Any Time', desc: 'The unused part of your current plan is taken off the price.' },
+                { title: 'Invoices Included', desc: 'View and print an invoice for every payment.' },
+              ].map((item) => (
+                <div key={item.title} className="bg-white rounded-2xl border border-border p-5">
+                  <h3 className="text-sm font-bold text-text-primary mb-1">{item.title}</h3>
+                  <p className="text-xs text-text-muted leading-relaxed">{item.desc}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
       </main>
