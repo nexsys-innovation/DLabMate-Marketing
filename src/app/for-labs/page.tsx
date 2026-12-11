@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import SectionHeading from '@/components/SectionHeading';
+import { PageHero, Container, ButtonLink, FeatureList, CtaBand } from '@/components/ui';
 import { icons } from '@/components/icons';
 import { siteConfig } from '@/lib/site-config';
 import { fetchPublicPageBySlug } from '@/lib/marketing-api';
@@ -68,6 +68,14 @@ const labBenefits = [
       },
 ];
 
+const dayInTheLab = [
+  { time: 'Morning', action: 'Check your dashboard for due-today cases and accept new case requests from clinics.' },
+  { time: 'New cases', action: 'Enter walk-in cases on the tooth chart, attach scans and print a QR sticker for the box.' },
+  { time: 'Production', action: 'Update case stages as work moves through your pipeline.' },
+  { time: 'Clinic updates', action: 'Clinics see each stage in their portal and ask questions on the case itself.' },
+  { time: 'End of day', action: 'Review overdue items and plan tomorrow’s priorities.' },
+];
+
 export default async function ForLabsPage() {
   const page = await fetchPublicPageBySlug('for-labs');
   const sections = page?.sections || {};
@@ -75,103 +83,59 @@ export default async function ForLabsPage() {
   return (
     <>
       <Header />
-      <main className="pt-28 pb-20">
-        {/* Hero */}
-        <section className="pb-16 sm:pb-20">
-          <div className="max-w-7xl mx-auto px-5 sm:px-8">
-            <div className="max-w-3xl">
-              <span className="inline-block text-xs font-extrabold uppercase tracking-[0.18em] text-primary mb-3 px-3 py-1 bg-primary-soft rounded-full">
-                {page?.title || 'For Dental Labs'}
-              </span>
-              <h1 className="text-4xl sm:text-5xl font-extrabold text-text-primary leading-tight mb-5">
-                {sections.headline || 'Your Daily Lab Workflow, Organized'}
-              </h1>
-              <p className="text-lg text-text-muted leading-relaxed mb-8">
-                {sections.body || 'DLabMate gives your dental lab a single workspace to take case requests from clinics, keep case details, scans and comments together, follow production stages and track deadlines — replacing scattered records and repeated status calls.'}
-              </p>
-              <div className="flex flex-wrap gap-4">
-                <Link
-                  href="/demo"
-                  className="inline-flex items-center gap-2 px-7 py-3.5 bg-primary text-white font-bold rounded-xl shadow-[0_6px_20px_rgba(14,124,134,0.35)] hover:bg-primary-deep transition-all hover:-translate-y-0.5"
-                >
-                  Request a Demo
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                </Link>
-                <Link href="/features" className="inline-flex items-center gap-2 px-7 py-3.5 bg-white text-text-primary font-bold rounded-xl border border-border hover:border-primary/20 hover:bg-primary-soft/50 transition-all">
-                  See All Features
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
+      <main>
+        <PageHero
+          eyebrow={page?.title || 'For Dental Labs'}
+          title={sections.headline || 'Your Daily Lab Workflow, Organized'}
+          body={
+            sections.body ||
+            'DLabMate gives your dental lab a single workspace to take case requests from clinics, keep case details, scans and comments together, follow production stages and track deadlines — replacing scattered records and repeated status calls.'
+          }
+          actions={
+            <>
+              <ButtonLink href="/demo" arrow>Request a Demo</ButtonLink>
+              <ButtonLink href="/features" variant="secondary">See All Features</ButtonLink>
+            </>
+          }
+        />
 
-        {/* Benefits grid */}
-        <section className="py-16 sm:py-20 bg-white">
-          <div className="max-w-7xl mx-auto px-5 sm:px-8">
+        <section className="py-20 sm:py-24">
+          <Container>
             <SectionHeading
-              eyebrow="Lab Benefits"
-              title="Built for How Labs Actually Work"
+              eyebrow="Lab benefits"
+              title="Built for how labs actually work"
               description="From the morning inbox to end-of-day delivery, DLabMate supports each part of your routine."
             />
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {labBenefits.map((b) => (
-                <div key={b.title} className="group bg-background rounded-2xl border border-border p-7 hover:border-primary/15 hover:shadow-card-hover transition-all duration-300 hover:-translate-y-1">
-                  <div className="w-12 h-12 rounded-xl bg-primary-soft flex items-center justify-center text-primary mb-5 group-hover:scale-110 transition-transform">
-                    {b.icon}
-                  </div>
-                  <h3 className="text-lg font-bold text-text-primary mb-2">{b.title}</h3>
-                  <p className="text-sm text-text-muted leading-relaxed">{b.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
+            <FeatureList items={labBenefits} columns={3} />
+          </Container>
         </section>
 
-        {/* A day with DLabMate */}
-        <section className="py-16 sm:py-20">
-          <div className="max-w-7xl mx-auto px-5 sm:px-8">
+        <section className="py-20 sm:py-24 bg-white border-t border-border">
+          <Container className="grid lg:grid-cols-[1fr_2fr] gap-10 lg:gap-16">
             <SectionHeading
-              eyebrow="Daily Workflow"
-              title="A Day with DLabMate"
-              description="Here's how DLabMate fits into your lab's daily routine."
+              eyebrow="Daily workflow"
+              title="A day with DLabMate"
+              description="Here’s how DLabMate fits into your lab’s daily routine."
+              className="mb-0!"
             />
-            <div className="max-w-3xl mx-auto space-y-6">
-              {[
-                { time: 'Morning', action: 'Check your dashboard for due-today cases and accept new case requests from clinics', icon: '☀️' },
-                { time: 'New Cases', action: 'Enter walk-in cases on the tooth chart, attach scans and print a QR sticker for the box', icon: '📋' },
-                { time: 'Production', action: 'Update case stages as work progresses through your pipeline', icon: '⚙️' },
-                { time: 'Clinic Updates', action: 'Clinics see each stage in their portal and ask questions on the case itself', icon: '🏥' },
-                { time: 'End of Day', action: 'Review overdue items and plan tomorrow\'s priorities', icon: '📊' },
-              ].map((step, i) => (
-                <div key={i} className="flex items-start gap-5 bg-white rounded-xl border border-border p-5 hover:shadow-card transition-shadow">
-                  <span className="text-2xl flex-shrink-0">{step.icon}</span>
-                  <div>
-                    <p className="text-sm font-bold text-primary mb-1">{step.time}</p>
-                    <p className="text-sm text-text-muted">{step.action}</p>
-                  </div>
-                </div>
+            <ol className="divide-y divide-border border-y border-border">
+              {dayInTheLab.map((step) => (
+                <li key={step.time} className="grid sm:grid-cols-[140px_1fr] gap-1 sm:gap-6 py-5">
+                  <span className="text-sm font-semibold text-primary">{step.time}</span>
+                  <span className="text-[15px] text-text-primary/85 leading-relaxed">{step.action}</span>
+                </li>
               ))}
-            </div>
-          </div>
+            </ol>
+          </Container>
         </section>
 
-        {/* CTA */}
-        <section className="py-16 sm:py-20 bg-white">
-          <div className="max-w-7xl mx-auto px-5 sm:px-8 text-center">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-text-primary mb-4">
-              Ready to Organize Your Lab?
-            </h2>
-            <p className="text-text-muted mb-8 max-w-lg mx-auto">
-              See DLabMate in action with a personalized demo tailored to your lab&apos;s workflow.
-            </p>
-            <Link
-              href="/demo"
-              className="inline-flex items-center gap-2 px-7 py-3.5 bg-primary text-white font-bold rounded-xl shadow-[0_6px_20px_rgba(14,124,134,0.35)] hover:bg-primary-deep transition-all hover:-translate-y-0.5"
-            >
-              Request a Demo
-            </Link>
-          </div>
-        </section>
+        <CtaBand
+          title="Ready to organize your lab?"
+          body="See DLabMate in action with a personalized demo tailored to your lab’s workflow."
+        >
+          <ButtonLink href="/demo" variant="inverse" arrow>Request a Demo</ButtonLink>
+          <ButtonLink href="/pricing" variant="inverse-outline">View Pricing</ButtonLink>
+        </CtaBand>
       </main>
       <Footer />
       <WhatsAppButton />

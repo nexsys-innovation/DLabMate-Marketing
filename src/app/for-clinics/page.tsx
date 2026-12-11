@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import SectionHeading from '@/components/SectionHeading';
+import { PageHero, Container, ButtonLink, FeatureList, CtaBand } from '@/components/ui';
+import { ClinicPortalPreview } from '@/components/ProductPreviews';
 import { icons } from '@/components/icons';
 import { siteConfig } from '@/lib/site-config';
 import { fetchPublicPageBySlug } from '@/lib/marketing-api';
@@ -47,6 +48,12 @@ const clinicBenefits = [
   },
 ];
 
+const clinicSteps = [
+  { step: '1', title: 'Register', desc: 'Create your clinic account and provide basic details.' },
+  { step: '2', title: 'Get verified', desc: 'Submit documents and wait for admin approval.' },
+  { step: '3', title: 'Send & track', desc: 'Send cases to your lab and follow each one to delivery.' },
+];
+
 export default async function ForClinicsPage() {
   const page = await fetchPublicPageBySlug('for-clinics');
   const sections = page?.sections || {};
@@ -54,100 +61,55 @@ export default async function ForClinicsPage() {
   return (
     <>
       <Header />
-      <main className="pt-28 pb-20">
-        {/* Hero */}
-        <section className="pb-16 sm:pb-20">
-          <div className="max-w-7xl mx-auto px-5 sm:px-8">
-            <div className="max-w-3xl">
-              <span className="inline-block text-xs font-extrabold uppercase tracking-[0.18em] text-[#2b7365] mb-3 px-3 py-1 bg-mint-soft rounded-full">
-                {page?.title || 'For Dental Clinics'}
-              </span>
-              <h1 className="text-4xl sm:text-5xl font-extrabold text-text-primary leading-tight mb-5">
-                {sections.headline || 'Stay Connected With Your Lab Partner'}
-              </h1>
-              <p className="text-lg text-text-muted leading-relaxed mb-8">
-                {sections.body || 'DLabMate gives clinics their own free portal: send cases to your lab with scans and notes, follow production and delivery, and discuss each case with the lab.'}
-              </p>
-              <div className="flex flex-wrap gap-4">
-                <a
-                  href={`${siteConfig.appUrl}/register`}
-                  className="inline-flex items-center gap-2 px-7 py-3.5 bg-primary text-white font-bold rounded-xl shadow-[0_6px_20px_rgba(14,124,134,0.35)] hover:bg-primary-deep transition-all hover:-translate-y-0.5"
-                >
-                  Create an Account
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                </a>
-                <Link href="/demo" className="inline-flex items-center gap-2 px-7 py-3.5 bg-white text-text-primary font-bold rounded-xl border border-border hover:border-primary/20 hover:bg-primary-soft/50 transition-all">
-                  Request a Demo
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
+      <main>
+        <PageHero
+          eyebrow={page?.title || 'For Dental Clinics'}
+          title={sections.headline || 'Stay Connected With Your Lab Partner'}
+          body={
+            sections.body ||
+            'DLabMate gives clinics their own free portal: send cases to your lab with scans and notes, follow production and delivery, and discuss each case with the lab.'
+          }
+          actions={
+            <>
+              <ButtonLink href={`${siteConfig.appUrl}/register`} arrow>Create an Account</ButtonLink>
+              <ButtonLink href="/demo" variant="secondary">Request a Demo</ButtonLink>
+            </>
+          }
+          aside={<ClinicPortalPreview />}
+        />
 
-        {/* Benefits */}
-        <section className="py-16 sm:py-20 bg-white">
-          <div className="max-w-7xl mx-auto px-5 sm:px-8">
+        <section className="py-20 sm:py-24">
+          <Container>
             <SectionHeading
-              eyebrow="Clinic Benefits"
-              title="Your Cases, Your Visibility"
-              description="Everything a clinic needs to stay informed about their lab work."
+              eyebrow="Clinic benefits"
+              title="Your cases, without calling the lab"
+              description="Everything a clinic needs to stay informed about its lab work."
             />
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {clinicBenefits.map((b) => (
-                <div key={b.title} className="group bg-background rounded-2xl border border-border p-7 hover:border-mint/20 hover:shadow-card-hover transition-all duration-300 hover:-translate-y-1">
-                  <div className="w-12 h-12 rounded-xl bg-mint-soft flex items-center justify-center text-[#2b7365] mb-5 group-hover:scale-110 transition-transform">
-                    {b.icon}
-                  </div>
-                  <h3 className="text-lg font-bold text-text-primary mb-2">{b.title}</h3>
-                  <p className="text-sm text-text-muted leading-relaxed">{b.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
+            <FeatureList items={clinicBenefits} columns={3} />
+          </Container>
         </section>
 
-        {/* How it works for clinics */}
-        <section className="py-16 sm:py-20">
-          <div className="max-w-7xl mx-auto px-5 sm:px-8">
-            <SectionHeading
-              eyebrow="How It Works"
-              title="Getting Started as a Clinic"
-            />
-            <div className="max-w-3xl mx-auto grid sm:grid-cols-3 gap-8">
-              {[
-                { step: '1', title: 'Register', desc: 'Create your clinic account and provide basic details.', color: '#0E7C86' },
-                { step: '2', title: 'Get Verified', desc: 'Submit documents and wait for admin approval.', color: '#F0B860' },
-                { step: '3', title: 'Send & Track', desc: 'Send cases to your lab and follow each one to delivery.', color: '#7FC8B8' },
-              ].map((s, i) => (
-                <div key={i} className="text-center">
-                  <div className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4 text-xl font-extrabold text-white" style={{ backgroundColor: s.color }}>
-                    {s.step}
-                  </div>
-                  <h3 className="text-base font-bold text-text-primary mb-2">{s.title}</h3>
-                  <p className="text-sm text-text-muted">{s.desc}</p>
-                </div>
+        <section className="py-20 sm:py-24 bg-white border-t border-border">
+          <Container>
+            <SectionHeading eyebrow="How it works" title="Getting started as a clinic" />
+            <ol className="grid md:grid-cols-3 gap-10 md:gap-8">
+              {clinicSteps.map((s) => (
+                <li key={s.step} className="border-t-2 border-primary pt-5">
+                  <p className="text-sm font-semibold text-primary tabular-nums">Step {s.step}</p>
+                  <h3 className="mt-2 text-lg font-bold text-text-primary">{s.title}</h3>
+                  <p className="mt-2 text-[15px] text-text-muted leading-relaxed">{s.desc}</p>
+                </li>
               ))}
-            </div>
-          </div>
+            </ol>
+          </Container>
         </section>
 
-        {/* CTA */}
-        <section className="py-16 sm:py-20 bg-white">
-          <div className="max-w-7xl mx-auto px-5 sm:px-8 text-center">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-text-primary mb-4">
-              Connect With Your Lab on DLabMate
-            </h2>
-            <p className="text-text-muted mb-8 max-w-lg mx-auto">
-              Register your clinic, get verified, then find your lab by its email or phone number and send your first case.
-            </p>
-            <a
-              href={`${siteConfig.appUrl}/register`}
-              className="inline-flex items-center gap-2 px-7 py-3.5 bg-primary text-white font-bold rounded-xl shadow-[0_6px_20px_rgba(14,124,134,0.35)] hover:bg-primary-deep transition-all hover:-translate-y-0.5"
-            >
-              Create Your Account
-            </a>
-          </div>
-        </section>
+        <CtaBand
+          title="Connect with your lab on DLabMate"
+          body="Register your clinic, get verified, then find your lab by its email or phone number and send your first case."
+        >
+          <ButtonLink href={`${siteConfig.appUrl}/register`} variant="inverse" arrow>Create Your Account</ButtonLink>
+        </CtaBand>
       </main>
       <Footer />
       <WhatsAppButton />

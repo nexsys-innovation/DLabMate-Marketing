@@ -452,18 +452,18 @@ export default function ScanViewerDemo() {
     }`;
 
   return (
-    <div ref={frameRef} className="bg-white rounded-3xl border border-border shadow-card overflow-hidden">
+    <div ref={frameRef} className="bg-white rounded-xl border border-border shadow-frame overflow-hidden">
       {/* Window bar, like the app's 3D Scans viewer */}
-      <div className="flex items-center justify-between gap-3 px-5 py-3 border-b border-border bg-[#F8FAFB]">
+      <div className="flex items-center justify-between gap-3 px-5 py-3 border-b border-border bg-surface-alt">
         <div className="flex items-center gap-2 min-w-0">
           <span className="text-sm font-bold text-text-primary truncate">
-            {ownFile ? ownFile.name : 'Case 2081-0915-014 · 3D Scans'}
+            {ownFile ? ownFile.name : 'Case 83-8-142 · 3D Scans'}
           </span>
           {!ownFile && (
             <span className="hidden sm:inline text-xs text-text-muted truncate">upper_arch.stl · lower_arch.ply</span>
           )}
         </div>
-        <span className="text-[11px] font-bold uppercase tracking-wider text-primary bg-primary-soft px-2 py-0.5 rounded-full shrink-0">
+        <span className="text-xs font-medium text-text-muted shrink-0">
           Interactive
         </span>
       </div>
