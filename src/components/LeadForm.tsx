@@ -58,6 +58,14 @@ export default function LeadForm({ formType = 'demo', className = '' }: LeadForm
     ) {
       newErrors.phone = 'Phone number is required for phone/WhatsApp contact';
     }
+    // Same rule as the server: digits with optional +, spaces, dashes or brackets, 7 to 15 digits.
+    if (formData.phone.trim()) {
+      const phone = formData.phone.trim();
+      const digits = phone.replace(/\D/g, '');
+      if (!/^\+?[\d\s().-]+$/.test(phone) || digits.length < 7 || digits.length > 15) {
+        newErrors.phone = 'Please enter a valid phone number';
+      }
+    }
 
     if (formData.message.length > 2000) newErrors.message = 'Message is too long (max 2000 characters)';
 
