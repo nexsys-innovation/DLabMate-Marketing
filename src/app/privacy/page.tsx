@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 const DEFAULT_PRIVACY_MARKDOWN = `# Privacy Policy
 
-_Last updated: 29 November 2026_
+_Last updated: 11 December 2026_
 
 DLabMate is a case-management platform for dental laboratories and dental clinics, operated by NexSys Innovation Pvt. Ltd. ("we", "us"). This policy explains what information we collect, why we collect it, who we share it with, and the choices you have.
 
@@ -94,6 +94,7 @@ Some of these providers store or process data on servers outside Nepal. We may a
 
 - **Account and case records:** kept while your account is active, so your case history stays available.
 - **Deleted cases:** removed from your view straight away, and kept in our records for audit and billing accuracy.
+- **Case files (3D scans and comment attachments):** kept for 4 years after the case is delivered, then deleted; the case record stays. If a lab has no active plan or trial for 90 days, its case files are deleted, after two email notices (at least 30 days and about 7 days before). 3D scans on a case you delete are removed straight away.
 - **Billing records and invoices:** kept for as long as tax and accounting rules require.
 - **Website enquiries:** kept while we follow up with you, and deleted on request.
 
