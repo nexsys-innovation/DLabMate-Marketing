@@ -97,10 +97,10 @@ export default async function PricingPage() {
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E7C86" strokeWidth="2.5" strokeLinecap="round"><polyline points="20 6 9 17 4 12"/></svg>
                         {plan.isUnlimited ? "Unlimited" : plan.monthlyIncludedCredits} Included Cases Monthly
                       </li>
-                      {plan.storageLimitGb ? (
+                      {plan.storageUnlimited || plan.storageLimitGb ? (
                         <li className="flex items-center gap-2.5 text-sm text-text-primary/80">
                           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E7C86" strokeWidth="2.5" strokeLinecap="round"><polyline points="20 6 9 17 4 12"/></svg>
-                          {plan.storageLimitGb} GB storage for 3D scan files
+                          {plan.storageUnlimited ? "Unlimited storage for 3D scan files (fair use)" : `${plan.storageLimitGb} GB storage for 3D scan files`}
                         </li>
                       ) : null}
                       {plan.includesAi ? (

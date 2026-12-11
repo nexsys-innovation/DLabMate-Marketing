@@ -80,6 +80,7 @@ export interface PublicPlan {
   isUnlimited?: boolean;
   includesAi?: boolean;
   storageLimitGb?: number | null;
+  storageUnlimited?: boolean; // unlimited file storage (fair use)
   allowedAdditionalStaff?: number | null; // staff logins besides the owner (Lab Team Accounts)
   yearlyPricePaisa?: number;
   yearlyPriceNpr?: number;
