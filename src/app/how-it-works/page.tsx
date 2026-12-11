@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
-import SectionHeading from '@/components/SectionHeading';
+import { PageHero, Container, ButtonLink, CheckList, CtaBand } from '@/components/ui';
+import { icons } from '@/components/icons';
 
 export const metadata: Metadata = {
   title: 'How It Works',
@@ -21,8 +21,6 @@ const steps = [
       'Clinics register as partner practices',
       'Basic details: name, email, phone, address',
     ],
-    color: '#0E7C86',
-    bgColor: '#EAF5F5',
   },
   {
     number: '02',
@@ -33,8 +31,6 @@ const steps = [
       'Check your submission status anytime',
       'Labs can enter up to 10 cases while they wait',
     ],
-    color: '#F0B860',
-    bgColor: '#FDF3E2',
   },
   {
     number: '03',
@@ -45,8 +41,6 @@ const steps = [
       'Account activation upon approval',
       'If something is missing, you see why and can resubmit',
     ],
-    color: '#E8846B',
-    bgColor: '#FCEBE6',
   },
   {
     number: '04',
@@ -57,8 +51,6 @@ const steps = [
       'Clinics: send cases, track status and delivery, view scans, all for free',
       'Both: case discussion, notifications, two-factor login, print and export',
     ],
-    color: '#7FC8B8',
-    bgColor: '#EAF7F3',
   },
 ];
 
@@ -66,102 +58,56 @@ export default function HowItWorksPage() {
   return (
     <>
       <Header />
-      <main className="pt-28 pb-20">
-        <section className="pb-16 sm:pb-20">
-          <div className="max-w-7xl mx-auto px-5 sm:px-8">
-            <SectionHeading
-              eyebrow="How It Works"
-              title="From Registration to Case Management"
-              description="Getting started with DLabMate is a straightforward process. Here's what to expect."
-            />
-          </div>
-        </section>
+      <main>
+        <PageHero
+          eyebrow="How It Works"
+          title="From Registration to Case Management"
+          body="Getting started with DLabMate is a straightforward process. Here’s what to expect."
+        />
 
-        {/* Steps */}
-        <section className="pb-20">
-          <div className="max-w-4xl mx-auto px-5 sm:px-8">
-            <div className="space-y-8">
-              {steps.map((step, i) => (
-                <div key={i} className="relative flex gap-6 sm:gap-8">
-                  {/* Timeline */}
-                  <div className="flex flex-col items-center">
-                    <div
-                      className="w-14 h-14 rounded-2xl flex items-center justify-center text-lg font-extrabold text-white flex-shrink-0 shadow-lg"
-                      style={{ backgroundColor: step.color }}
-                    >
-                      {step.number}
-                    </div>
-                    {i < steps.length - 1 && (
-                      <div className="w-0.5 flex-1 mt-3 bg-border" />
-                    )}
-                  </div>
-
-                  {/* Content */}
-                  <div className="pb-10">
-                    <h3 className="text-xl font-bold text-text-primary mb-2">{step.title}</h3>
-                    <p className="text-text-muted leading-relaxed mb-4">{step.description}</p>
-                    <div className="rounded-xl border border-border p-5" style={{ backgroundColor: step.bgColor }}>
-                      <ul className="space-y-2">
-                        {step.details.map((detail, j) => (
-                          <li key={j} className="flex items-start gap-2 text-sm text-text-primary/80">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={step.color} strokeWidth="2.5" strokeLinecap="round" className="flex-shrink-0 mt-0.5">
-                              <polyline points="20 6 9 17 4 12"/>
-                            </svg>
-                            {detail}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Note about verification */}
-        <section className="py-12 bg-white">
-          <div className="max-w-3xl mx-auto px-5 sm:px-8">
-            <div className="bg-amber-soft/50 border border-amber/15 rounded-2xl p-6 sm:p-8">
-              <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-xl bg-amber/10 flex items-center justify-center flex-shrink-0">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9a6a1a" strokeWidth="2" strokeLinecap="round">
-                    <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
-                  </svg>
-                </div>
-                <div>
-                  <h4 className="text-base font-bold text-text-primary mb-2">About Account Verification</h4>
-                  <p className="text-sm text-text-muted leading-relaxed">
-                    Verification is an administrative account review to ensure the integrity of the platform. It is not a clinical accreditation or certification. Account access is restricted until the verification review is completed.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* CTA */}
         <section className="py-16 sm:py-20">
-          <div className="max-w-7xl mx-auto px-5 sm:px-8 text-center">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-text-primary mb-4">
-              Ready to Get Started?
-            </h2>
-            <p className="text-text-muted mb-8 max-w-lg mx-auto">
-              Register your lab or clinic today and take the first step toward organized case management.
-            </p>
-            <div className="flex flex-wrap justify-center gap-4">
-              <Link
-                href="/demo"
-                className="inline-flex items-center gap-2 px-7 py-3.5 bg-primary text-white font-bold rounded-xl shadow-[0_6px_20px_rgba(14,124,134,0.35)] hover:bg-primary-deep transition-all hover:-translate-y-0.5"
-              >
-                Request a Demo
-              </Link>
-              <Link href="/pricing" className="inline-flex items-center gap-2 px-7 py-3.5 bg-white text-text-primary font-bold rounded-xl border border-border hover:border-primary/20 hover:bg-primary-soft/50 transition-all">
-                View Pricing
-              </Link>
-            </div>
-          </div>
+          <Container>
+            <ol className="max-w-4xl">
+              {steps.map((step, i) => (
+                <li key={step.number} className="relative grid grid-cols-[48px_1fr] sm:grid-cols-[64px_1fr] gap-4 sm:gap-6">
+                  <div className="flex flex-col items-center">
+                    <span className="w-10 h-10 rounded-full border border-primary/40 bg-white text-primary flex items-center justify-center text-sm font-semibold tabular-nums">
+                      {step.number}
+                    </span>
+                    {i < steps.length - 1 && <span className="w-px flex-1 bg-border my-2" aria-hidden="true" />}
+                  </div>
+                  <div className={i < steps.length - 1 ? 'pb-12' : ''}>
+                    <h2 className="text-xl sm:text-2xl font-bold text-text-primary mt-1.5">{step.title}</h2>
+                    <p className="mt-3 text-text-muted leading-relaxed">{step.description}</p>
+                    <CheckList items={step.details} className="mt-5" />
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </Container>
         </section>
+
+        <section className="pb-20">
+          <Container>
+            <aside className="max-w-4xl flex gap-4 border-l-2 border-amber bg-white py-5 px-6">
+              <span className="text-[#9a6a1a] shrink-0 mt-0.5 [&_svg]:w-5 [&_svg]:h-5">{icons.info}</span>
+              <div>
+                <h2 className="font-semibold text-text-primary">About account verification</h2>
+                <p className="mt-1.5 text-[15px] text-text-muted leading-relaxed">
+                  Verification is an administrative account review to ensure the integrity of the platform. It is not a clinical accreditation or certification. Account access is restricted until the verification review is completed.
+                </p>
+              </div>
+            </aside>
+          </Container>
+        </section>
+
+        <CtaBand
+          title="Ready to get started?"
+          body="Register your lab or clinic today and take the first step toward organized case management."
+        >
+          <ButtonLink href="/demo" variant="inverse" arrow>Request a Demo</ButtonLink>
+          <ButtonLink href="/pricing" variant="inverse-outline">View Pricing</ButtonLink>
+        </CtaBand>
       </main>
       <Footer />
       <WhatsAppButton />

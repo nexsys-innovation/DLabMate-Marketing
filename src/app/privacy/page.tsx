@@ -137,7 +137,7 @@ We will update this page when our practices change and change the date at the to
 For privacy questions or requests:
 
 - **Email:** [support@dlabmate.com](mailto:support@dlabmate.com)
-- **Phone:** +977 9843631160`;
+- **Phone:** +977 9709074008`;
 
 export default async function PrivacyPage() {
   const page = await fetchPublicPageBySlug('privacy');

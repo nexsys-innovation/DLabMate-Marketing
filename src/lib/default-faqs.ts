@@ -82,7 +82,7 @@ const builtIn: (DefaultFaq & { team?: boolean })[] = [
   {
     question: 'How do I contact support?',
     answer:
-      'You can reach our support team at support@dlabmate.com, call us at +977 9843631160, or message us on WhatsApp. For demo requests and general enquiries, use info@dlabmate.com.',
+      'You can reach our support team at support@dlabmate.com, call us at +977 9709074008, or message us on WhatsApp. For demo requests and general enquiries, use info@dlabmate.com.',
   },
 ];
 
