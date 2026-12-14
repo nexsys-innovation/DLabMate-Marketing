@@ -33,7 +33,7 @@ interface Category {
 const teamFeatures: Feature[] = [
   {
     title: 'Staff Logins and Roles',
-    description: 'Give each person their own login: Owner, Manager, Front Desk or Technician. Technicians update stages; only the owner sees billing and the team.',
+    description: 'Give each person their own login: Owner, Manager, Front Desk or Lab Staff. Lab staff update stages; only the owner sees billing and the team.',
     icon: icons.team,
   },
   {
