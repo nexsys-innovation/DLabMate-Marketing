@@ -76,7 +76,7 @@ const builtIn: (DefaultFaq & { team?: boolean })[] = [
   {
     question: 'Can my staff have their own logins?',
     answer:
-      'Yes. The lab owner invites each person by email with a role: Manager, Front Desk or Technician. Each plan includes a number of staff logins besides the owner. Only the owner sees billing and manages the team.',
+      'Yes. The lab owner invites each person by email with a role: Manager, Front Desk or Lab Staff. Each plan includes a number of staff logins besides the owner. Only the owner sees billing and manages the team.',
     team: true,
   },
   {

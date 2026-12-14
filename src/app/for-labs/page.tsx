@@ -59,7 +59,7 @@ const labBenefits = [
     ? {
         icon: icons.team,
         title: 'Your Team, Your Roles',
-        description: 'Give managers, front desk staff and technicians their own logins. Technicians update stages; only you see billing.',
+        description: 'Give managers, front desk and lab staff their own logins. Lab staff update stages; only you see billing.',
       }
     : {
         icon: icons.qr,
