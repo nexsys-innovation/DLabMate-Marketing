@@ -3,7 +3,9 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import FAQAccordion from '@/components/FAQAccordion';
-import { fetchPublicFaqs } from '@/lib/marketing-api';
+import { Container, Eyebrow, buttonClass } from '@/components/ui';
+import { siteConfig } from '@/lib/site-config';
+import { fetchPublicFaqs, fetchPublicSiteSettings } from '@/lib/marketing-api';
 
 export const metadata: Metadata = {
   title: 'FAQ',
@@ -12,51 +14,43 @@ export const metadata: Metadata = {
 };
 
 export default async function FAQPage() {
-  const faqs = await fetchPublicFaqs();
+  const [faqs, siteSettings] = await Promise.all([fetchPublicFaqs(), fetchPublicSiteSettings()]);
+  const email = siteSettings?.infoEmail || siteConfig.contact.generalEmail;
+  const whatsapp = (siteSettings?.whatsappNumber || '9779709074008').replace(/\s+/g, '');
 
   return (
     <>
       <Header />
-      <main className="pt-28 pb-20">
-        <div className="max-w-3xl mx-auto px-5 sm:px-8">
-          <div className="text-center mb-12">
-            <span className="inline-block text-xs font-extrabold uppercase tracking-[0.18em] text-primary mb-3 px-3 py-1 bg-primary-soft rounded-full">
-              FAQ
-            </span>
-            <h1 className="text-3xl sm:text-4xl font-extrabold text-text-primary leading-tight mb-4">
-              Frequently Asked Questions
-            </h1>
-            <p className="text-text-muted leading-relaxed">
+      <main className="pt-32 pb-20">
+        <Container className="grid lg:grid-cols-[1fr_2fr] gap-10 lg:gap-16">
+          <div className="lg:sticky lg:top-28 self-start">
+            <Eyebrow>FAQ</Eyebrow>
+            <h1 className="text-4xl font-bold text-text-primary leading-[1.1]">Frequently asked questions</h1>
+            <p className="mt-4 text-text-muted leading-relaxed">
               Find answers to common questions about DLabMate and how it works.
             </p>
+
+            <div className="mt-10 pt-8 border-t border-border">
+              <h2 className="font-semibold text-text-primary">Still have questions?</h2>
+              <p className="mt-1.5 text-[15px] text-text-muted">Reach out to us directly and we&apos;ll be happy to help.</p>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <a href={`mailto:${email}`} className={buttonClass('primary')}>
+                  Email Us
+                </a>
+                <a
+                  href={`https://wa.me/${whatsapp}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={buttonClass('secondary')}
+                >
+                  WhatsApp
+                </a>
+              </div>
+            </div>
           </div>
 
           <FAQAccordion initialFaqs={faqs} />
-
-          {/* Still have questions */}
-          <div className="mt-16 bg-primary-soft/40 rounded-2xl border border-primary/8 p-8 text-center">
-            <h2 className="text-xl font-bold text-text-primary mb-3">Still Have Questions?</h2>
-            <p className="text-sm text-text-muted mb-5">
-              Reach out to us directly and we&apos;ll be happy to help.
-            </p>
-            <div className="flex flex-wrap justify-center gap-3">
-              <a
-                href="mailto:info@dlabmate.com"
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-white text-sm font-bold rounded-xl hover:bg-primary-deep transition-all"
-              >
-                Email Us
-              </a>
-              <a
-                href="https://wa.me/9779843631160"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-white text-text-primary text-sm font-bold rounded-xl border border-border hover:border-primary/20 transition-all"
-              >
-                WhatsApp
-              </a>
-            </div>
-          </div>
-        </div>
+        </Container>
       </main>
       <Footer />
       <WhatsAppButton />
