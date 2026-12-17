@@ -72,7 +72,7 @@ export default async function PricingPage() {
                   siteConfig.teamAccountsLive && plan.allowedAdditionalStaff
                     ? `${plan.allowedAdditionalStaff} staff ${plan.allowedAdditionalStaff === 1 ? 'login' : 'logins'} besides the owner`
                     : null,
-                  'Full 5-stage workflow pipeline',
+                  'Full 7-stage workflow pipeline',
                   'Surgical guide tracking',
                   'Clinic case requests and 3D scan viewer',
                   'First 3 repeats per case free',
