@@ -19,7 +19,7 @@ import { siteConfig } from '@/lib/site-config';
 import { fetchPublicSiteSettings, fetchPublicFaqs } from '@/lib/marketing-api';
 
 const facts = [
-  { value: '9 stages', label: 'from Entered to Delivered' },
+  { value: '5 stages', label: 'from Entered to Delivered' },
   { value: '10 scans', label: 'per case, up to 200 MB each' },
   { value: '3 repeats', label: 'free on every case' },
   { value: 'Free', label: 'for partner clinics' },
