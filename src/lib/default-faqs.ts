@@ -41,7 +41,7 @@ const builtIn: (DefaultFaq & { team?: boolean })[] = [
   {
     question: 'Can I track production and delivery separately?',
     answer:
-      'Yes. DLabMate separates production status (the stage a case is in, such as Poured, Scanned, Designed, Milled, or Finishing) from delivery status (whether the case has been packed and delivered to the clinic).',
+      'Yes. DLabMate separates production status (the stage a case is in: Entered, Making, Finished or Packed) from delivery status (whether the case has been packed and delivered to the clinic).',
   },
   {
     question: 'How do repeat and remake cases work?',
