@@ -6,7 +6,7 @@
 import Image from 'next/image';
 import type { ReactNode } from 'react';
 
-const STAGES = ['Entered', 'Model Prep', 'Design', 'Fabrication', 'Finishing', 'QC / Packed', 'Delivered'];
+const STAGES = ['Entered', 'Model Prepared', 'Designed', 'Fabricated', 'Finished', 'QC / Packed', 'Delivered'];
 
 function Frame({ title, children, className = '' }: { title: string; children: ReactNode; className?: string }) {
   return (
@@ -41,7 +41,7 @@ export function CaseDetailsShot({ src, alt = 'DLabMate case details screen' }: {
     );
   }
 
-  const current = STAGES.indexOf('Design');
+  const current = STAGES.indexOf('Designed');
 
   return (
     <Frame title="app.dlabmate.com/cases/83-8-142">
@@ -53,7 +53,7 @@ export function CaseDetailsShot({ src, alt = 'DLabMate case details screen' }: {
             <p className="text-[13px] text-text-muted">Smile Dental Clinic · Dr. A. Shrestha</p>
           </div>
           <span className="shrink-0 mt-5 text-[11px] font-semibold text-primary border border-primary/30 rounded px-2 py-0.5">
-            Design
+            Designed
           </span>
         </div>
 
@@ -85,7 +85,7 @@ export function CaseDetailsShot({ src, alt = 'DLabMate case details screen' }: {
           </ol>
           <div className="mt-2 flex justify-between text-[10.5px] text-text-muted">
             <span>Entered</span>
-            <span className="font-semibold text-primary">Design</span>
+            <span className="font-semibold text-primary">Designed</span>
             <span>Delivered</span>
           </div>
           <p className="mt-4 text-[12px] text-text-muted">
@@ -194,8 +194,8 @@ export function SurgicalGuidePreview() {
 /** Clinic portal: the clinic's own case list with live stage and due date. */
 export function ClinicPortalPreview() {
   const rows = [
-    { no: '83-8-142', patient: 'R. Gurung', work: 'Crown ×2', stage: 'Design', due: '08/28' },
-    { no: '83-8-139', patient: 'S. Thapa', work: 'Bridge', stage: 'Finishing', due: '08/26' },
+    { no: '83-8-142', patient: 'R. Gurung', work: 'Crown ×2', stage: 'Designed', due: '08/28' },
+    { no: '83-8-139', patient: 'S. Thapa', work: 'Bridge', stage: 'Finished', due: '08/26' },
     { no: '83-8-131', patient: 'M. Karki', work: 'Denture', stage: 'QC / Packed', due: '08/25' },
     { no: '83-8-120', patient: 'P. Rai', work: 'Crown', stage: 'Delivered', due: '08/21' },
   ];
