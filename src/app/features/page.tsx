@@ -147,7 +147,7 @@ const allFeatures: Category[] = [
     items: [
       {
         title: 'Workflow Stages',
-        description: 'Follow every material through the same 7 stages: Entered, Model Prep, Design, Fabrication, Finishing, QC / Packed and Delivered.',
+        description: 'Follow every material through the same 7 stages: Entered, Model Prepared, Designed, Fabricated, Finished, QC / Packed and Delivered.',
         icon: icons.workflow,
       },
       {
