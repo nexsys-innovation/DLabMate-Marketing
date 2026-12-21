@@ -10,6 +10,10 @@ export const siteConfig = {
   appUrl: process.env.NEXT_PUBLIC_APP_URL || 'https://app.dlabmate.com',
   apiUrl: process.env.NEXT_PUBLIC_API_BASE_URL || 'https://api.dlabmate.com',
 
+  // Lab Team Accounts (staff logins and roles) is shown on the site only when this is "true".
+  // Turn it on together with TEAM_ACCOUNTS_ENABLED on the backend (release Step 3, todo.md §4).
+  teamAccountsLive: process.env.NEXT_PUBLIC_TEAM_ACCOUNTS_LIVE === 'true',
+
   // Contact
   contact: {
     supportEmail: 'support@dlabmate.com',
